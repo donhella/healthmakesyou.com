@@ -271,3 +271,17 @@ nav a:not(.btn):hover{color:var(--blue)}
 .midf.lift{z-index:41;transform:translateY(-10px) scale(1.035);box-shadow:0 28px 60px -12px rgba(20,40,80,.45),0 0 0 4px rgba(255,225,90,.9)}
 @media (max-width:600px){.midf .midf-form button{width:auto;white-space:nowrap}.midf{margin:32px -4px}.midf-in{padding:24px 18px 20px}.midf.lift{transform:translateY(-8px) scale(1.025)}.midf-form input{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.midf,.midf-dim{transition:opacity .2s}.midf.lift{transform:none}}
+
+/* home hero on phones: whole featured-article card fits on the first screen (Jude 2026-12-01) */
+@media (max-width:600px){
+  .hero{padding:18px 0 56px}
+  .hero-in{gap:22px}
+  .hero h1{font-size:36px;margin-bottom:.18em}
+  .hero .lede-sub{font-size:16px;line-height:1.45}
+  .hero .actions{margin-top:14px;gap:10px}
+  .hero .actions .btn{padding:9px 18px}
+  .hero-latest{padding:12px}
+  .hero-latest .tag{margin-bottom:8px}
+  .hero-latest .thumb{aspect-ratio:2/1}
+  .hero-latest h3{font-size:17px;margin:10px 2px 2px}
+}
