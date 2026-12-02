@@ -373,14 +373,3 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .ab-hero .btn:not(.btn-yt) .bk-l,.ab-hero .btn:not(.btn-yt) .bk-r{fill:#fff}
 
 .ab-first h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 18px}
-/* /videos/ compact header (Jude 2026-12-02: videos visible on landing) */
-.vids-top{padding-top:28px}
-.vids-top h1{font-size:34px;margin:0;letter-spacing:-.02em}
-.vlede{margin:6px 0 0;color:var(--muted);font-size:16px}
-.vchips{margin:14px 0 22px}
-@media (max-width:600px){
-  .vids-top{padding-top:18px}.vids-top h1{font-size:28px}
-  .vchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 18px;padding:0 16px 4px}
-  .vchips::-webkit-scrollbar{display:none}
-  .vchips .chip{flex:none}
-}
