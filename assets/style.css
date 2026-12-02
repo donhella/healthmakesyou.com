@@ -303,7 +303,7 @@ nav a:not(.btn):hover{color:var(--blue)}
 .tc{text-align:center}.center-k{display:table;margin:0 auto 10px}
 .fp-sec h2{font-size:clamp(26px,3.2vw,36px);margin-top:8px}
 .fp-story-in{display:flex;gap:36px;align-items:flex-start}
-.fp-story-in img{border-radius:50%;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--yellow);flex:none}
+.fp-story-in img{border-radius:50%;box-shadow:5px 5px 0 var(--yellow);flex:none}
 .fp-sign{font-style:italic;color:var(--muted)}.fp-sign b{font-style:normal;color:var(--ink);margin-left:6px}
 .fp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 .fp-card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:24px 20px;box-shadow:5px 5px 0 var(--ink);color:var(--ink);text-decoration:none}
@@ -371,3 +371,5 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .ab-hero .btn{display:inline-flex;align-items:center;gap:8px}
 .fp-ico .yt-bg{fill:#E00}.fp-ico .yt-tri{fill:#fff}
 .ab-hero .btn:not(.btn-yt) .bk-l,.ab-hero .btn:not(.btn-yt) .bk-r{fill:#fff}
+
+.ab-first h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 18px}
