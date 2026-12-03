@@ -61,6 +61,11 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
 .prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.2em}
 .prose li{margin:.35em 0}
 .prose figure{margin:2em 0}
+.prose .tbl{overflow-x:auto;margin:1.4em 0 1.8em;border:1px solid var(--line);border-radius:12px}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.prose th,.prose td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{background:var(--paper);font-weight:600;color:var(--ink)}
+.prose tr:last-child td{border-bottom:0}
 .prose figure img{aspect-ratio:3/2;object-fit:cover;object-position:50% 28%}
 #articles{scroll-margin-top:90px}
 .prose #sources{font-size:20px;margin-top:2.4em;padding-top:1.2em;border-top:1px solid var(--line)}
