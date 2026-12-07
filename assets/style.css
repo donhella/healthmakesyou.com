@@ -376,3 +376,4 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 /* ad rows between cards (2026-12-07) */
 .gad{grid-column:1/-1;min-height:120px;margin:4px 0;text-align:center}
 .gad-l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px}
+.gad:has(ins[data-ad-status="unfilled"]){display:none}
