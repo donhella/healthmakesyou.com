@@ -2,6 +2,7 @@
   var PER_PAGE = 12;
   var q = document.getElementById('q'), none = document.getElementById('none'), pager = document.getElementById('pager');
   var grid = document.getElementById('grid'), section = grid.closest('section'), sub = document.getElementById('subcard');
+  var ads = [].slice.call(grid.querySelectorAll('.gad'));
   var cards = [].slice.call(grid.querySelectorAll('[data-topics]'));
   var chips = [].slice.call(section.querySelectorAll('.chip'));
   var topic = 'all', page = 1;
@@ -33,6 +34,12 @@
     if (page > pages) page = pages;
     var start = (page - 1) * PER_PAGE, show = list.slice(start, start + PER_PAGE);
     cards.forEach(function (c) { c.hidden = show.indexOf(c) === -1; });
+    // ad rows (Jude 2026-12-07): after the 3rd and 9th card shown; an extra slot with no room sits after the last card
+    ads.forEach(function (ad, k) {
+      var at = k === 0 ? 3 : 9, ref = show[Math.min(at, show.length) - 1];
+      if (ref) ref.parentNode.insertBefore(ad, ref.nextSibling);
+      ad.hidden = show.length <= at;
+    });
     if (sub) {
       if (show.length > 6) { show[5].parentNode.insertBefore(sub, show[5].nextSibling); sub.hidden = false; }
       else sub.hidden = true;
