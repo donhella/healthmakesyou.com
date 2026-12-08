@@ -396,3 +396,5 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
   .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
+/* Auto ads must never sit below the footer (empty gap on phones, Jude 2026-12-08) */
+.foot ~ .google-auto-placed,.foot .google-auto-placed{display:none!important}
