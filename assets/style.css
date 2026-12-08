@@ -377,3 +377,8 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .gad{grid-column:1/-1;min-height:120px;margin:4px 0;text-align:center}
 .gad-l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px}
 .gad:has(ins[data-ad-status="unfilled"]){display:none}
+
+/* ads (2026-12-08): Auto ads must never sit in the header (it broke the logo/hamburger row) */
+.top .google-auto-placed,.top-in>ins,.top ins.adsbygoogle{display:none!important}
+.top-in>.burger{margin-left:auto}
+.gad-prose{margin:34px 0;min-height:0}
