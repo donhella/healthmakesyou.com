@@ -384,3 +384,10 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .gad-prose{margin:34px 0;min-height:0}
 
 .gad-prose ins{min-height:250px}
+/* hamburger breathing room (Jude 2026-12-08): always a little space above + below the button */
+@media (max-width:760px){
+  .top-in{height:auto;min-height:72px;padding-top:12px;padding-bottom:12px;box-sizing:border-box}
+  .burger{width:42px;height:40px;padding:0 10px;gap:4.5px}
+  .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
