@@ -382,3 +382,9 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .top .google-auto-placed,.top-in>ins,.top ins.adsbygoogle{display:none!important}
 .top-in>.burger{margin-left:auto}
 .gad-prose{margin:34px 0;min-height:0}
+
+/* top anchor ad (2026-12-08): header sits just below Google's top anchor ad; Google must not move/squash it */
+.top{top:var(--adtop,0px)!important;transform:none!important;height:auto!important;max-height:none!important;padding-top:0!important;margin-top:0!important}
+.top-in{flex-wrap:nowrap}
+.adtop-sp{height:0}
+.gad-prose ins{min-height:250px}
