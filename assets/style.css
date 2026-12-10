@@ -379,7 +379,8 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 
 .ab-first h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 18px}
 /* ad rows between cards (2026-12-07) */
-.gad{grid-column:1/-1;min-height:120px;margin:4px 0;text-align:center}
+.gad{grid-column:1/-1;margin:4px 0;text-align:center}
+.gad ins{min-height:250px;max-height:300px;overflow:hidden}
 .gad-l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px}
 .gad:has(ins[data-ad-status="unfilled"]){display:none}
 
