@@ -398,3 +398,5 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 }
 /* Auto ads must never sit below the footer (empty gap on phones, Jude 2026-12-08) */
 .foot ~ .google-auto-placed,.foot .google-auto-placed{display:none!important}
+/* Jude 2026-12-10: no ads inside the free-guide / email sign-up boxes (auto ads put a "Discover more" unit in the About page band) */
+.optin .google-auto-placed,.optin ins.adsbygoogle,.optin-band .google-auto-placed,.optin-band ins.adsbygoogle{display:none!important}
