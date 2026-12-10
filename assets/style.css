@@ -401,3 +401,8 @@ a.fp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);t
 .foot ~ .google-auto-placed,.foot .google-auto-placed{display:none!important}
 /* Jude 2026-12-10: no ads inside the free-guide / email sign-up boxes (auto ads put a "Discover more" unit in the About page band) */
 .optin .google-auto-placed,.optin ins.adsbygoogle,.optin-band .google-auto-placed,.optin-band ins.adsbygoogle{display:none!important}
+/* Jude 2026-12-10: cards pushed to the screen edge on phones = something (a Google ad) wider than the screen.
+   Nothing may make the page scroll sideways; clip (not hidden) keeps the sticky header working. */
+html,body{overflow-x:clip;max-width:100%}
+.gad,.gad-prose{max-width:100%;overflow:hidden}
+.gad ins,.gad iframe{max-width:100%!important}
