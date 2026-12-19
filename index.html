@@ -99,6 +99,9 @@ if(!r.length){hide();return;}
 sug.innerHTML=r.map(function(o){var f=o.f;return '<a role="option" href="/foods/'+f[0]+'/">'+(f[3]?'<img src="'+esc(f[3])+'" alt="">':'')+'<span>'+esc(f[1])+(f[4]?'<small>'+esc(f[4])+'</small>':'')+'</span></a>';}).join('');
 items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');}
 function mark(){items.forEach(function(a,i){a.classList.toggle('act',i===act);});}
+/* phones: put the search bar at the top of the VISIBLE area on tap so suggestions show above the keyboard (Jude 12-19 trial v2: instant jump before the keyboard opens, then re-check against visualViewport once it is up; no smooth scroll so it never fights the phone) */
+function lift(){if(!window.matchMedia('(max-width:760px)').matches)return;var el=q.closest('form')||q,vv=window.visualViewport;function go(){var hd=document.querySelector('header.top'),off=vv?vv.offsetTop:0,h=(hd&&off<1)?hd.offsetHeight:0,d=el.getBoundingClientRect().top-off-(h+8);if(Math.abs(d)>4)window.scrollTo({top:window.pageYOffset+d,behavior:'instant'});}go();if(vv){var f=function(){go();};vv.addEventListener('resize',f);setTimeout(function(){vv.removeEventListener('resize',f);},1200);}setTimeout(go,400);setTimeout(go,800);}
+q.addEventListener('focus',lift);
 q.addEventListener('input',show);q.addEventListener('focus',show);q.addEventListener('blur',function(){setTimeout(hide,250);});
 q.addEventListener('keydown',function(x){if(x.key==='ArrowDown'&&items.length){x.preventDefault();act=(act+1)%items.length;mark();}
 else if(x.key==='ArrowUp'&&items.length){x.preventDefault();act=(act-1+items.length)%items.length;mark();}
