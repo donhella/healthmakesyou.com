@@ -109,7 +109,8 @@ function draw(m){var pages=Math.ceil(m.length/PER);if(pg>pages)pg=Math.max(1,pag
 cards.forEach(function(el){el.style.display='none';});m.slice((pg-1)*PER,pg*PER).forEach(function(el){el.style.display='';});
 var h='';if(pages>1){h+='<button type="button" data-p="'+(pg-1)+'"'+(pg===1?' disabled':'')+' aria-label="Previous page">‹</button>';
 for(var i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===pg?' class="on" aria-current="page"':'')+'>'+i+'</button>';
-h+='<button type="button" data-p="'+(pg+1)+'"'+(pg===pages?' disabled':'')+' aria-label="Next page">›</button>';}pager.innerHTML=h;}
+h+='<button type="button" data-p="'+(pg+1)+'"'+(pg===pages?' disabled':'')+' aria-label="Next page">›</button>';}pager.innerHTML=h;
+/* remember the page in the link so Back returns to it (Jude 12-19) */try{var u=new URL(location.href);if(pg>1)u.searchParams.set('page',pg);else u.searchParams.delete('page');history.replaceState(null,'',u);}catch(err){}}
 var match=[];pager.addEventListener('click',function(x){var b=x.target.closest('button');if(!b||b.disabled)return;pg=+b.dataset.p;draw(match);
 document.getElementById('fx-n').scrollIntoView({behavior:'smooth',block:'start'});});
 function run(){var t=norm(q.value),shown=0;pg=1;match=cards.filter(function(el){
@@ -124,7 +125,7 @@ function chips(box,key){box.addEventListener('click',function(x){var b=x.target.
 if(key==='c')c=b.dataset.c;else k=b.dataset.k;run();});}
 chips(document.getElementById('fx-c'),'c');chips(document.getElementById('fx-k'),'k');
 document.getElementById('fx-req').addEventListener('click',function(){ev('food_request',norm(q.value));this.style.display='none';document.getElementById('fx-thx').style.display='block';});
-q.addEventListener('input',run);var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;run();})();</script>
+q.addEventListener('input',run);var sp=new URLSearchParams(location.search),p=sp.get('q'),p0=parseInt(sp.get('page'),10)||1;if(p)q.value=p;run();if(p0>1){pg=p0;draw(match);}})();</script>
 <footer class="foot"><div class="wrap">
   <div class="foot-row"><a class="brand" href="/" aria-label="Health makes you - home"><img class="brand-ph" src="/assets/photo-128.png" alt="" width="44" height="44"><span class="wm"><span class="wm-name">Health makes you</span><span class="wm-tag">Your health comes first.</span></span></a><div class="social"><a href="/about/">About</a><a href="/free/">Free guide</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@healthmakesyou" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/healthmakesyou" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/healthmakesyou/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@healthmakesyou" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/healthmakesyou" target="_blank" rel="noopener">Pinterest</a></div></div>
   <p class="disc">All information on this site is for general information only and is not professional medical advice. Always speak to a qualified, licensed medical professional before making decisions about your health.</p>
