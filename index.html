@@ -55,7 +55,7 @@
 .hs-sug a:hover,.hs-sug a.act{background:#f3efe6}
 .hs-sug img{width:44px;height:44px;flex:none;border-radius:10px;object-fit:cover}
 .hs-sug small{display:block;font-weight:400;color:#666;font-size:13px}
-.hs-pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.hs-sug,.fx-sug{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.hs-sug::-webkit-scrollbar,.fx-sug::-webkit-scrollbar{display:none}.sug-more{position:sticky;bottom:-6px;margin:0 -6px -6px;height:50px;box-sizing:border-box;padding:18px 0 0;align-items:flex-start;display:flex;justify-content:center;background:linear-gradient(rgba(255,255,255,.55),#fff 40%);pointer-events:none;transition:opacity .2s}.sug-more span{background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}.sug-more.gone{opacity:0}.hs-sug a,.fx-sug a{gap:10px;padding:6px 8px;line-height:1.2}.hs-sug small,.fx-sug small{line-height:1.25;margin-top:1px}.hs-sug img,.fx-sug img{width:40px;height:40px}@media (max-width:760px){.hs-sug a,.fx-sug a{padding:5px 8px;font-size:15px}.hs-sug img,.fx-sug img{width:38px;height:38px}}.hs-pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
 .hs-pop b{font-size:14px;color:var(--muted);margin-right:2px}
 .hs-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;transition:.15s}
 .hs-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block}
@@ -94,11 +94,15 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function hide(){sug.classList.remove('on');sug.innerHTML='';items=[];act=-1;q.setAttribute('aria-expanded','false');}
 function show(){var t=norm(q.value);if(!t){hide();return;}
 var r=HS_FOODS.map(function(f){var n=norm(f[1]);return {f:f,sc:n.indexOf(t)===0?0:(n.indexOf(t)>-1?1:(f[2].indexOf(t)>-1?2:9))};})
-.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.f[1].localeCompare(b.f[1]);}).slice(0,window.matchMedia('(max-width:760px)').matches?3:4);/* Jude 12-19: 3 on phones, 4 on desktop */
+.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.f[1].localeCompare(b.f[1]);}).slice(0,20);var VIS=window.matchMedia('(max-width:760px)').matches?3:4;/* rows shown before scrolling (Jude 12-19) */
 if(!r.length){hide();return;}
 sug.innerHTML=r.map(function(o){var f=o.f;return '<a role="option" href="/foods/'+f[0]+'/">'+(f[3]?'<img src="'+esc(f[3])+'" alt="">':'')+'<span>'+esc(f[1])+(f[4]?'<small>'+esc(f[4])+'</small>':'')+'</span></a>';}).join('');
-items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');}
-function mark(){items.forEach(function(a,i){a.classList.toggle('act',i===act);});}
+items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');fit(VIS);}
+/* more than fits: list scrolls inside itself, half of the next row peeks out, and a 'Scroll for N more' pill shows until the end (Jude 12-19) */
+function fit(V){fit.V=V;var n=items.length,old=sug.querySelector('.sug-more');if(old)old.remove();sug.style.maxHeight='';sug.scrollTop=0;sug.onscroll=null;if(!n)return;/* whole rows only + a 36px strip under them for the pill, so the pill never covers a food (Jude 12-19) */var h=items[0].offsetHeight,P=44,k=n>V?V:0,vv=window.visualViewport,lim=(vv?vv.offsetTop+vv.height:window.innerHeight)-sug.getBoundingClientRect().top-10;/* phones: never run under the keyboard - fewer rows if the space above it is small */if(window.matchMedia('(max-width:760px)').matches&&(k?6+k*h+P>lim:sug.offsetHeight>lim)){k=Math.max(1,Math.floor((lim-6-P)/h));if(k>=n)k=0;}if(!k)return;sug.style.maxHeight=(6+k*h+P)+'px';var m=document.createElement('div');m.className='sug-more';m.setAttribute('aria-hidden','true');m.innerHTML='<span>&#8595; Scroll for '+(n-k)+' more</span>';sug.appendChild(m);var up=function(){m.classList.toggle('gone',sug.scrollTop+sug.clientHeight>=sug.scrollHeight-8);};sug.onscroll=up;up();}
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){if(items.length&&fit.V)fit(fit.V);});
+sug.addEventListener('mousedown',function(x){x.preventDefault();});/* clicking/dragging inside the list keeps the box focused */
+function mark(){items.forEach(function(a,i){a.classList.toggle('act',i===act);});if(items[act])items[act].scrollIntoView({block:'nearest'});}
 /* phones: put the search bar at the top of the VISIBLE area on tap so suggestions show above the keyboard (Jude 12-19 trial v2: instant jump before the keyboard opens, then re-check against visualViewport once it is up; no smooth scroll so it never fights the phone) */
 function lift(){if(!window.matchMedia('(max-width:760px)').matches)return;var el=q.closest('form')||q,vv=window.visualViewport;function go(){var hd=document.querySelector('header.top'),off=vv?vv.offsetTop:0,h=(hd&&off<1)?hd.offsetHeight:0,d=el.getBoundingClientRect().top-off-(h+8);if(Math.abs(d)>4)window.scrollTo({top:window.pageYOffset+d,behavior:'instant'});}go();if(vv){var f=function(){go();};vv.addEventListener('resize',f);setTimeout(function(){vv.removeEventListener('resize',f);},1200);}setTimeout(go,400);setTimeout(go,800);}
 q.addEventListener('focus',lift);
