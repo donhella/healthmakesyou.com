@@ -94,7 +94,7 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function hide(){sug.classList.remove('on');sug.innerHTML='';items=[];act=-1;q.setAttribute('aria-expanded','false');}
 function show(){var t=norm(q.value);if(!t){hide();return;}
 var r=HS_FOODS.map(function(f){var n=norm(f[1]);return {f:f,sc:n.indexOf(t)===0?0:(n.indexOf(t)>-1?1:(f[2].indexOf(t)>-1?2:9))};})
-.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.f[1].localeCompare(b.f[1]);}).slice(0,6);
+.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.f[1].localeCompare(b.f[1]);}).slice(0,window.matchMedia('(max-width:760px)').matches?3:4);/* Jude 12-19: 3 on phones, 4 on desktop */
 if(!r.length){hide();return;}
 sug.innerHTML=r.map(function(o){var f=o.f;return '<a role="option" href="/foods/'+f[0]+'/">'+(f[3]?'<img src="'+esc(f[3])+'" alt="">':'')+'<span>'+esc(f[1])+(f[4]?'<small>'+esc(f[4])+'</small>':'')+'</span></a>';}).join('');
 items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');}
