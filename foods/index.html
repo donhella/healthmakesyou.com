@@ -28,6 +28,7 @@
 .fx{max-width:860px;margin:0 auto}
 .fx-hero{padding:34px 0 8px}.fx-hero h1{font-size:44px;line-height:1.1;margin:0 0 10px}.fx-hero h1 em{font-style:normal;color:var(--blue)}
 .fx-hero p{margin:0;color:var(--muted);font-size:18px;max-width:620px}
+.fx-qwrap{position:relative}#fx-n{scroll-margin-top:110px}.fx-sug{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:6px;padding:6px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.14)}.fx-sug.on{display:block}.fx-sug a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}.fx-sug a:hover,.fx-sug a.act{background:#f3efe6}.fx-sug img{width:44px;height:44px;flex:none;border-radius:10px;object-fit:cover}.fx-sug small{display:block;font-weight:400;color:#666;font-size:13px}
 .fx-q{display:block;width:100%;box-sizing:border-box;margin:22px 0 4px;font:inherit;font-size:18px;padding:15px 22px;border:2px solid var(--ink);border-radius:999px;background:#fff}
 .fx-q:focus{outline:3px solid var(--yellow);outline-offset:2px}
 .fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.fx-chips+.fx-chips{margin-top:8px}
@@ -89,7 +90,7 @@
 <div class="fx-hero"><span class="fx-kick">Foodsure</span><h1>Can I <em>eat this?</em></h1>
 <p>Look up any food or drink, from egusi to avocado to coffee. See the benefits, side effects, calories, pregnancy safety and more.</p></div>
 <label class="sr" for="fx-q">Search foods and drinks</label>
-<input id="fx-q" class="fx-q" type="search" placeholder="Search any food or drink" autocomplete="off">
+<div class="fx-qwrap"><input id="fx-q" class="fx-q" type="search" enterkeyhint="search" placeholder="Search any food or drink" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="fx-sug" aria-expanded="false"><div class="fx-sug" id="fx-sug" role="listbox"></div></div>
 <div class="fx-chips" id="fx-c"><button class="chip on" data-c="">All</button><button class="chip" data-c="nigerian">Nigerian</button><button class="chip" data-c="american">American</button><button class="chip" data-c="continental">Continental</button><button class="chip" data-c="asian">Asian</button><button class="chip" data-c="caribbean">Caribbean</button><button class="chip" data-c="middle-eastern">Middle Eastern</button><button class="chip" data-c="worldwide">Worldwide</button></div>
 <div class="fx-chips" id="fx-k"><button class="chip on" data-k="">Everything</button><button class="chip" data-k="food">Foods</button><button class="chip" data-k="drink">Drinks</button><button class="chip" data-k="brand">Brands</button><button class="chip" data-k="spice">Spices & herbs</button></div>
 <p class="fx-count" id="fx-n" aria-live="polite"></p>
@@ -125,6 +126,23 @@ function chips(box,key){box.addEventListener('click',function(x){var b=x.target.
 if(key==='c')c=b.dataset.c;else k=b.dataset.k;run();});}
 chips(document.getElementById('fx-c'),'c');chips(document.getElementById('fx-k'),'k');
 document.getElementById('fx-req').addEventListener('click',function(){ev('food_request',norm(q.value));this.style.display='none';document.getElementById('fx-thx').style.display='block';});
+/* type-ahead suggestions + Search key hides the keyboard and shows the results (Jude 12-19) */
+var sug=document.getElementById('fx-sug'),act=-1,items=[];
+function hideSug(){sug.classList.remove('on');sug.innerHTML='';items=[];act=-1;q.setAttribute('aria-expanded','false');}
+function showSug(){var t=norm(q.value);if(!t){hideSug();return;}
+var r=cards.map(function(el){var nm=el.querySelector('b').textContent,n=norm(nm),sc=n.indexOf(t)===0?0:(n.indexOf(t)>-1?1:(el.dataset.s.indexOf(t)>-1?2:9));return {el:el,nm:nm,sc:sc};})
+.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.nm.localeCompare(b.nm);}).slice(0,6);
+if(!r.length){hideSug();return;}
+sug.innerHTML=r.map(function(o){var im=o.el.querySelector('img'),sm=o.el.querySelector('small');return '<a role="option" href="'+o.el.getAttribute('href')+'">'+(im?'<img src="'+im.getAttribute('src')+'" alt="">':'')+'<span>'+o.nm.replace(/[&<>]/g,'')+(sm?'<small>'+sm.textContent+'</small>':'')+'</span></a>';}).join('');
+items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');}
+function mark(){items.forEach(function(a,i){a.classList.toggle('act',i===act);});}
+function done(){hideSug();q.blur();setTimeout(function(){n.scrollIntoView({behavior:'smooth',block:'start'});},150);}
+q.addEventListener('input',showSug);q.addEventListener('focus',showSug);
+q.addEventListener('blur',function(){setTimeout(hideSug,250);});
+q.addEventListener('keydown',function(x){if(x.key==='ArrowDown'&&items.length){x.preventDefault();act=(act+1)%items.length;mark();}
+else if(x.key==='ArrowUp'&&items.length){x.preventDefault();act=(act-1+items.length)%items.length;mark();}
+else if(x.key==='Escape'){hideSug();}
+else if(x.key==='Enter'){x.preventDefault();if(act>-1&&items[act]){location.href=items[act].getAttribute('href');}else done();}});
 q.addEventListener('input',run);var sp=new URLSearchParams(location.search),p=sp.get('q'),p0=parseInt(sp.get('page'),10)||1;if(p)q.value=p;run();if(p0>1){pg=p0;draw(match);}})();</script>
 <footer class="foot"><div class="wrap">
   <div class="foot-row"><a class="brand" href="/" aria-label="Health makes you - home"><img class="brand-ph" src="/assets/photo-128.png" alt="" width="44" height="44"><span class="wm"><span class="wm-name">Health makes you</span><span class="wm-tag">Your health comes first.</span></span></a><div class="social"><a href="/about/">About</a><a href="/free/">Free guide</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@healthmakesyou" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/healthmakesyou" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/healthmakesyou/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@healthmakesyou" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/healthmakesyou" target="_blank" rel="noopener">Pinterest</a></div></div>
