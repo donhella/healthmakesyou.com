@@ -131,7 +131,7 @@ var sug=document.getElementById('fx-sug'),act=-1,items=[];
 function hideSug(){sug.classList.remove('on');sug.innerHTML='';items=[];act=-1;q.setAttribute('aria-expanded','false');}
 function showSug(){var t=norm(q.value);if(!t){hideSug();return;}
 var r=cards.map(function(el){var nm=el.querySelector('b').textContent,n=norm(nm),sc=n.indexOf(t)===0?0:(n.indexOf(t)>-1?1:(el.dataset.s.indexOf(t)>-1?2:9));return {el:el,nm:nm,sc:sc};})
-.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.nm.localeCompare(b.nm);}).slice(0,6);
+.filter(function(o){return o.sc<9;}).sort(function(a,b){return a.sc-b.sc||a.nm.localeCompare(b.nm);}).slice(0,window.matchMedia('(max-width:760px)').matches?4:6);/* Jude 12-19: 4 on phones, 6 on desktop */
 if(!r.length){hideSug();return;}
 sug.innerHTML=r.map(function(o){var im=o.el.querySelector('img'),sm=o.el.querySelector('small');return '<a role="option" href="'+o.el.getAttribute('href')+'">'+(im?'<img src="'+im.getAttribute('src')+'" alt="">':'')+'<span>'+o.nm.replace(/[&<>]/g,'')+(sm?'<small>'+sm.textContent+'</small>':'')+'</span></a>';}).join('');
 items=[].slice.call(sug.querySelectorAll('a'));act=-1;sug.classList.add('on');q.setAttribute('aria-expanded','true');}
