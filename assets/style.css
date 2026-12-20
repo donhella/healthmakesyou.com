@@ -444,3 +444,7 @@ html,body{overflow-x:clip;max-width:100%}
 
 /* every clickable button shows the hand cursor (Jude 12-19: Check it showed the arrow) */
 button:not(:disabled),input[type=submit]:not(:disabled){cursor:pointer}
+/* Foodsure pages (Jude 2026-12-20): Auto in-page ads were landing on/inside the food cards.
+   Only our 2 manual .gad-food units show inside the food article; bottom anchor + side rails stay. */
+.fx .google-auto-placed,.fx .fp-box ins.adsbygoogle:not(.gad ins),.fp-two>ins.adsbygoogle,.fp-head ins.adsbygoogle{display:none!important}
+.gad-food{margin:26px 0;padding:14px 0 6px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
