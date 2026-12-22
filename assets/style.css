@@ -32,11 +32,13 @@ h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
 .btn-yt-bluefill:hover .yt-bg,.btn-yt-bluefill:active .yt-bg,.btn-yt-bluefill:focus .yt-bg{fill:#fff}.btn-yt-bluefill:hover .yt-tri,.btn-yt-bluefill:active .yt-tri,.btn-yt-bluefill:focus .yt-tri{fill:var(--blue-d)}
 .btn-yt-plain:hover,.btn-yt-plain:active,.btn-yt-plain:focus{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn-yt-plain:hover .yt-bg,.btn-yt-plain:active .yt-bg,.btn-yt-plain:focus .yt-bg{fill:#E00}.btn-yt-plain:hover .yt-tri,.btn-yt-plain:active .yt-tri,.btn-yt-plain:focus .yt-tri{fill:#fff}
-.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:40px}
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:40px}
 .pager button{font:inherit;font-weight:600;font-size:15px;min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .pager button:hover:not(:disabled){background:var(--yellow)}
 .pager button.on{background:var(--ink);color:#fff}
 .pager button:disabled{opacity:.35;cursor:default}
+.pager .dots{min-width:20px;text-align:center;font-weight:600}
+@media(max-width:600px){.pager{gap:6px}.pager button{min-width:42px;height:42px;padding:0 8px}.pager .w{display:none}}
 .btn-yt .yt{flex:none}
 .btn-sm.btn-yt .yt{width:16px;height:16px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}

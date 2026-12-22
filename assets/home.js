@@ -19,6 +19,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
+    if (opts && opts.html) b.innerHTML = opts.html;
     if (opts && opts.on) { b.className = 'on'; b.setAttribute('aria-current', 'page'); }
     if (opts && opts.disabled) b.disabled = true;
     if (opts && opts.aria) b.setAttribute('aria-label', opts.aria);
@@ -47,9 +48,20 @@
     none.hidden = list.length > 0;
     pager.innerHTML = '';
     if (pages > 1) {
-      pager.appendChild(button('‹ Previous', page - 1, { disabled: page === 1, aria: 'Previous page' }));
-      for (var i = 1; i <= pages; i++) pager.appendChild(button(String(i), i, { on: i === page, aria: 'Page ' + i }));
-      pager.appendChild(button('Next ›', page + 1, { disabled: page === pages, aria: 'Next page' }));
+      pager.appendChild(button('', page - 1, { html: '‹<span class="w"> Previous</span>', disabled: page === 1, aria: 'Previous page' }));
+      // one row only: first, current, last + dots (Jude 2026-12-22)
+      var L = [], i;
+      if (pages <= 5) for (i = 1; i <= pages; i++) L.push(i);
+      else if (page <= 2) L = [1, 2, 3, 0, pages];
+      else if (page >= pages - 1) L = [1, 0, pages - 2, pages - 1, pages];
+      else L = [1, 0, page, 0, pages];
+      L.forEach(function (i) {
+        if (i) { pager.appendChild(button(String(i), i, { on: i === page, aria: 'Page ' + i })); return; }
+        var d = document.createElement('span');
+        d.className = 'dots'; d.setAttribute('aria-hidden', 'true'); d.textContent = '…';
+        pager.appendChild(d);
+      });
+      pager.appendChild(button('', page + 1, { html: '<span class="w">Next </span>›', disabled: page === pages, aria: 'Next page' }));
     }
   }
 

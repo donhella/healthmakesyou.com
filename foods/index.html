@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/photo-64.png">
 <link rel="apple-touch-icon" href="/assets/photo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=ec86f243"><link rel="stylesheet" href="/assets/articles.css?v=8e1ff9fe">
+<link rel="stylesheet" href="/assets/style.css?v=bcfac4cf"><link rel="stylesheet" href="/assets/articles.css?v=8e1ff9fe">
 <style>
 .fx{max-width:860px;margin:0 auto}
 .fx-hero{padding:34px 0 8px}.fx-hero h1{font-size:44px;line-height:1.1;margin:0 0 10px}.fx-hero h1 em{font-style:normal;color:var(--blue)}
@@ -38,7 +38,7 @@
 .fx-chips .chip{flex:0 0 auto;font-size:14px;padding:6px 14px}
 .fx .fx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fx .fcard{min-width:0}.fx .fcard>span{padding:10px 10px 12px}.fx .fcard b{font-size:16px}}
 .fx-count{color:var(--muted);font-size:14px;margin:18px 0 10px}
-.fx-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 0}.fx-pager button{font:inherit;font-weight:700;font-size:15px;min-width:42px;height:42px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}.fx-pager button.on{background:var(--ink);color:#fff}.fx-pager button:disabled{opacity:.35;cursor:default}
+.fx-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0 0}.fx-pager button{font:inherit;font-weight:700;font-size:15px;min-width:42px;height:42px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}.fx-pager button.on{background:var(--ink);color:#fff}.fx-pager button:disabled{opacity:.35;cursor:default}.fx-pager .dots{min-width:20px;text-align:center;font-weight:700}@media(max-width:600px){.fx-pager{gap:6px}.fx-pager button{padding:0 8px}}
 .fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .fcard{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink)}
 .fcard>span{padding:12px 14px 14px}
@@ -109,7 +109,9 @@ var PER=12,pg=1,pager=document.getElementById('fx-pg');
 function draw(m){var pages=Math.ceil(m.length/PER);if(pg>pages)pg=Math.max(1,pages);
 cards.forEach(function(el){el.style.display='none';});m.slice((pg-1)*PER,pg*PER).forEach(function(el){el.style.display='';});
 var h='';if(pages>1){h+='<button type="button" data-p="'+(pg-1)+'"'+(pg===1?' disabled':'')+' aria-label="Previous page">‹</button>';
-for(var i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===pg?' class="on" aria-current="page"':'')+'>'+i+'</button>';
+/* one row only: first, current, last + dots (Jude 12-22) */var L=[],i;if(pages<=5)for(i=1;i<=pages;i++)L.push(i);
+else if(pg<=2)L=[1,2,3,0,pages];else if(pg>=pages-1)L=[1,0,pages-2,pages-1,pages];else L=[1,0,pg,0,pages];
+L.forEach(function(i){h+=i?'<button type="button" data-p="'+i+'"'+(i===pg?' class="on" aria-current="page"':'')+' aria-label="Page '+i+'">'+i+'</button>':'<span class="dots" aria-hidden="true">…</span>';});
 h+='<button type="button" data-p="'+(pg+1)+'"'+(pg===pages?' disabled':'')+' aria-label="Next page">›</button>';}pager.innerHTML=h;
 /* remember the page in the link so Back returns to it (Jude 12-19) */try{var u=new URL(location.href);if(pg>1)u.searchParams.set('page',pg);else u.searchParams.delete('page');history.replaceState(null,'',u);}catch(err){}}
 var match=[];pager.addEventListener('click',function(x){var b=x.target.closest('button');if(!b||b.disabled)return;pg=+b.dataset.p;draw(match);
