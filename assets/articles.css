@@ -42,11 +42,14 @@
 .atitle{font-size:clamp(30px,4.4vw,46px);margin:14px 0 12px;letter-spacing:-.02em}
 .adek{font-size:19px;color:#444;margin:0 0 22px;line-height:1.55}
 .byline{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.byline img{border-radius:50%;background:#fff}
+.bl-txt{min-width:0}
+.bl-share{margin-left:auto;display:flex;flex:none}
+.bl-share a{display:flex;align-items:center;justify-content:center;width:38px;height:40px;border-radius:10px}
+.bl-share a:hover{background:#fff}
 .bl-who{display:flex;flex-direction:column;line-height:1.3}
 .bl-who strong{font-weight:600;font-size:15px}
-.bl-who span{font-size:13px;color:var(--muted)}
-.bl-meta{margin-left:auto;display:flex;gap:14px;font-size:13.5px;color:var(--muted)}
+.bl-meta{display:flex;font-size:13.5px;color:var(--muted)}
+.bl-meta span+span::before{content:"\00b7";margin:0 7px}
 .ahero{margin:28px 0 8px}
 .ahero img,.prose figure img{width:100%;border-radius:var(--r);border:2px solid var(--ink)}
 .ahero img{aspect-ratio:3/2;object-fit:cover;box-shadow:6px 6px 0 var(--ink)}
@@ -94,14 +97,15 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
   .adek{font-size:17px}
   .prose{font-size:17px;line-height:1.72}
   .prose h2{font-size:23px}
-  /* compact byline on phones (Jude 2026-12-13): photo | name / date · read time; founder line hidden (end bio covers it) */
-  .byline{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;padding:10px 0;align-items:center}
-  .byline img{grid-row:span 2;width:38px;height:38px}
-  .bl-who span{display:none}
+  /* phones (Jude 2026-12-23): name over date · read time on the left, share icons on the right, no photo */
+  .atitle{margin:6px 0 8px}
+  .byline{padding:6px 0;gap:8px;flex-wrap:nowrap}
   .bl-who strong{font-size:14.5px}
-  .bl-meta{margin:0;width:auto;font-size:13px;gap:0}
-  .bl-meta span+span::before{content:"\00b7";margin:0 7px}
-  .ahero{margin:16px 0 8px}
+  .bl-meta{font-size:12.5px;white-space:nowrap}
+  .bl-meta span+span::before{content:"\00b7";margin:0 5px}
+  .bl-up{display:none}
+  .bl-share a{width:31px;height:40px}
+  .ahero{margin:12px 0 8px}
   .ahero img{aspect-ratio:16/9;box-shadow:4px 4px 0 var(--ink)}
   .author{flex-direction:column;align-items:center;text-align:center;padding:22px 18px;box-shadow:4px 4px 0 var(--ink)}
   .author .actions{justify-content:center}
@@ -124,3 +128,28 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
 .nf .acard h3{margin-top:12px}
 .nf-none{grid-column:1/-1;text-align:center;color:#666}
 .nf-home{text-align:center;margin-top:28px}
+
+/* free-guide bar at the bottom of articles, phones only (Jude 2026-12-23) */
+.gbar{display:none}
+@media (max-width:600px){
+  .gbar:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:39;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transition:transform .25s}
+  .gbar.away{transform:translateY(110%);visibility:hidden}
+  .gbar-t{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;padding:0 14px;border:0;background:none;font:inherit;font-weight:600;font-size:16px;color:var(--ink);cursor:pointer}
+  .gbar-t b{color:#D3201F;font-weight:700}
+  .gbar .gbar-p h3{font-size:20px;line-height:1.25;margin:4px 0 8px;color:var(--ink)}
+  .gbar-t svg{transition:transform .2s}
+  .gbar.open .gbar-t svg{transform:rotate(180deg)}
+  .gbar-p{padding:2px 18px 16px}
+  .gbar .gbar-p p{font-size:15px;line-height:1.5;margin:0 0 12px;color:var(--ink)}
+  .gbar-f{display:grid;gap:10px}
+  .gbar-f input{width:100%;font:inherit;font-size:16px;padding:12px 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+  .gbar-f button{font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;border:0;background:var(--yellow);color:var(--ink)}
+  .gbar-f[hidden]{display:none}
+  .gbar .gbar-p .oi-fine{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+  body:has(.gbar:not([hidden])) .foot{padding-bottom:64px}
+}
+
+/* share row at the end of the article (Jude 2026-12-23) */
+.share-end{display:flex;align-items:center;gap:12px;margin:30px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.share-end>span{font-weight:600;font-size:15px}
+.bl-up{font-style:normal}
