@@ -165,24 +165,23 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
 .ttf figcaption{text-align:center}
 
 /* home: Walk with me (Jude 2026-12-23) */
-.walkb-w{padding-top:28px;padding-bottom:14px}
-.walkb{display:grid;grid-template-columns:270px minmax(0,1fr);background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
-.walkb-img{display:block;position:relative;min-height:230px}
-.walkb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.walkb-t{padding:20px 32px;align-self:center}
-.walkb-t p{max-width:68ch;margin:0;text-wrap:pretty}
-.walkb-t .walkb-k{margin:0 0 4px;font-weight:600;font-size:15px;color:var(--blue)}
-.walkb h2{font-size:27px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.walkb-w{padding-top:24px;padding-bottom:10px}
+.walkb{display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.walkb-img{display:block;position:relative}
+.walkb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.walkb-t{padding:16px 28px;align-self:center}
+.walkb-t p{margin:0;text-wrap:pretty}
+.walkb-t .walkb-k{margin:0 0 2px;font-weight:600;font-size:14.5px;color:var(--blue)}
+.walkb h2{font-size:24px;line-height:1.25;margin:0 0 4px;text-wrap:balance}
 .walkb h2 a{color:inherit;text-decoration:none}
 .walkb h2 a:hover{text-decoration:underline}
-.walkb-t .walkb-m{display:none}
-.walkb-t .walkb-s{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.walkb-t .walkb-s{margin-top:4px;font-size:14.5px}
 @media (max-width:760px){
-  .walkb-w{padding-top:22px}
-  .walkb{grid-template-columns:122px minmax(0,1fr)}
-  .walkb-img{min-height:0}
-  .walkb-t{padding:14px}
-  .walkb h2{font-size:18px;margin-bottom:6px}
-  .walkb-t .walkb-l,.walkb-t .walkb-s{display:none}
-  .walkb-t .walkb-m{display:block;font-size:15px;line-height:1.5}
+  .walkb-w{padding-top:18px}
+  .walkb{grid-template-columns:108px minmax(0,1fr)}
+  .walkb-t{padding:10px 12px}
+  .walkb-t .walkb-k{display:none}
+  .walkb h2{font-size:16.5px}
+  .walkb-t p{font-size:14px;line-height:1.4}
+  .walkb-t .walkb-s{font-size:13.5px}
 }
