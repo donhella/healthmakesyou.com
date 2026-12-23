@@ -153,3 +153,33 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
 .share-end{display:flex;align-items:center;gap:12px;margin:30px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .share-end>span{font-weight:600;font-size:15px}
 .bl-up{font-style:normal}
+
+/* embedded TikTok video: silent preview, player on tap (Jude 2026-12-23) */
+.prose .ttf{margin:26px auto;max-width:325px}
+.tt{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#141414;border:2px solid var(--ink)}
+.tt video,.tt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tt button{position:absolute;inset:0;width:100%;border:0;padding:0 0 26px;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;font:inherit;color:#fff}
+.tt-p{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--yellow);color:var(--ink)}
+.tt-l{font-weight:600;font-size:16px}
+.tt button:focus-visible{outline:3px solid var(--yellow);outline-offset:-6px}
+.ttf figcaption{text-align:center}
+
+/* home: Walk with me (Jude 2026-12-23) */
+.walkb-w{padding-top:34px;padding-bottom:22px}
+.walkb-img{display:block}
+.walkb{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.walkb-img video{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+.walkb-t{padding:36px 44px;align-self:center}
+.walkb-t .walkb-k{margin:0 0 8px;font-weight:600;color:var(--blue)}
+.walkb h2{font-size:32px;margin:0 0 12px;text-wrap:balance}
+.walkb h2 a{color:inherit;text-decoration:none}
+.walkb h2 a:hover{text-decoration:underline}
+.walkb-t p{max-width:56ch;margin-bottom:16px}
+.walkb-t .walkb-s{margin:0;font-size:14.5px;color:var(--muted)}
+@media (max-width:760px){
+  .walkb-w{padding-top:26px}
+  .walkb{grid-template-columns:1fr}
+  .walkb-img video{height:auto;aspect-ratio:1/1}
+  .walkb-t{padding:22px 20px 24px}
+  .walkb h2{font-size:24px}
+}
