@@ -3,8 +3,12 @@
   "name": "healthmakesyou",
   "compatibility_date": "2026-12-28",
   "workers_dev": true,
+  // worker.js only handles video files, so iPhones can play them
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*.mp4"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
