@@ -3,6 +3,9 @@
   "name": "healthmakesyou",
   "compatibility_date": "2026-12-28",
   "workers_dev": true,
+  // The live address. Only active while the DNS records in Cloudflare are "Proxied" (orange cloud);
+  // setting them to "DNS only" sends visitors back to GitHub Pages.
+  "routes": [{ "pattern": "healthmakesyou.com/*", "zone_name": "healthmakesyou.com" }],
   // worker.js only handles video files, so iPhones can play them
   "main": "worker.js",
   "assets": {
