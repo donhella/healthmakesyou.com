@@ -1,0 +1,7 @@
+# Same 10-minute browser cache as GitHub Pages
+/*
+  Cache-Control: public, max-age=600
+
+# Keep the Cloudflare test address out of search engines (never matches healthmakesyou.com)
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

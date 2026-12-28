@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers Static Assets: publishes this folder as the website, no build step.
+  "name": "healthmakesyou",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
