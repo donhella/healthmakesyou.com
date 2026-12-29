@@ -78,7 +78,8 @@
 .fx-kick{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:999px;text-decoration:none;margin-bottom:12px}
 .fp-back{display:inline-block;margin-top:24px;font-weight:600}
 @media(max-width:600px){.fp-aka{font-size:19px}.fp-sum{font-size:15px}.fp-img img{height:210px}.fx-hero h1,.fp-head h1{font-size:34px}.fp-two{grid-template-columns:1fr}.verd{grid-template-columns:1fr;gap:4px}.verd dd{margin-bottom:8px}}
-</style><meta property="og:image:secure_url" content="https://healthmakesyou.com/assets/foodsure-card4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Foodsure: can I eat this? Food checker"><meta property="og:type" content="website"><meta name="twitter:image" content="https://healthmakesyou.com/assets/foodsure-card4.jpg">
+</style><style>@media (max-width:600px){.fx-chips{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0;gap:6px 5px}
+.fx-chips .chip{font-size:13px;padding:6px 8px}}</style><meta property="og:image:secure_url" content="https://healthmakesyou.com/assets/foodsure-card4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Foodsure: can I eat this? Food checker"><meta property="og:type" content="website"><meta name="twitter:image" content="https://healthmakesyou.com/assets/foodsure-card4.jpg">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -88,11 +89,10 @@
 </div></header>
 <main class="wrap page"><div class="fx">
 <div class="fx-hero"><span class="fx-kick">Foodsure</span><h1>Can I <em>eat this?</em></h1>
-<p>Look up any food, from egusi to avocado to eggs. See the benefits, side effects, calories, pregnancy safety and more.</p></div>
+<p>Benefits, side effects and calories.</p></div>
 <label class="sr" for="fx-q">Search foods</label>
 <div class="fx-qwrap"><input id="fx-q" class="fx-q" type="search" enterkeyhint="search" placeholder="Search any food" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="fx-sug" aria-expanded="false"><div class="fx-sug" id="fx-sug" role="listbox"></div></div>
-<div class="fx-chips" id="fx-c"><button class="chip on" data-c="">All</button><button class="chip" data-c="nigerian">Nigerian</button><button class="chip" data-c="american">American</button><button class="chip" data-c="continental">Continental</button><button class="chip" data-c="asian">Asian</button><button class="chip" data-c="caribbean">Caribbean</button><button class="chip" data-c="middle-eastern">Middle Eastern</button><button class="chip" data-c="worldwide">Worldwide</button></div>
-<div class="fx-chips" id="fx-k"><button class="chip on" data-k="">Everything</button><button class="chip" data-k="food">Foods</button><button class="chip" data-k="spice">Spices & herbs</button></div>
+<div class="fx-chips" id="fx-c"><button class="chip on" data-c="">All</button><button class="chip" data-c="nigerian">Nigerian</button><button class="chip" data-c="american">American</button><button class="chip" data-c="continental">Continental</button><button class="chip" data-c="asian">Asian</button><button class="chip" data-c="caribbean">Caribbean</button><button class="chip" data-c="middle-eastern">Middle Eastern</button></div>
 <p class="fx-count" id="fx-n" aria-live="polite"></p>
 <div class="fx-miss" id="fx-miss"><h2>We don't have <span id="fx-term"></span> yet</h2>
 <p>Ask for it and we'll add it. We write up the most-requested foods every week.</p>
@@ -134,7 +134,7 @@ clearTimeout(timer);if(none)timer=setTimeout(function(){if(!sent[t]){sent[t]=1;e
 function chips(box,key){box.addEventListener('click',function(x){var b=x.target.closest('.chip');if(!b)return;
 [].forEach.call(box.querySelectorAll('.chip'),function(o){o.classList.toggle('on',o===b);});
 if(key==='c')c=b.dataset.c;else k=b.dataset.k;run();});}
-chips(document.getElementById('fx-c'),'c');chips(document.getElementById('fx-k'),'k');
+chips(document.getElementById('fx-c'),'c');
 document.getElementById('fx-req').addEventListener('click',function(){var t0=norm(q.value);if(rsent[t0])return;rsent[t0]=1;ev('food_request',t0);this.style.display='none';document.getElementById('fx-thx').style.display='block';});
 /* type-ahead suggestions + Search key hides the keyboard and shows the results (Jude 12-19) */
 var sug=document.getElementById('fx-sug'),act=-1,items=[];
