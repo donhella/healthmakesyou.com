@@ -123,7 +123,7 @@ function ad(){if(asked)return;var h=window.hmyBar;
  if(h&&h.isOpen()){setTimeout(ad,1000);return;}
  asked=1;if(h)h.end();say('ad requested');
  if(!matchMedia('(max-width:760px)').matches)return;
- (window.adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:'ca-pub-1086310343814478',enable_page_level_ads:{google_adtest:'on'},overlays:{bottom:true}});}
+ (window.adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:'ca-pub-1086310343814478',enable_page_level_ads:{google_adtest:'on'},overlays:{bottom:true,'collapsed-bottom':true}});}
 function go(){if(scrollY<200)return;removeEventListener('scroll',go);say('scroll started');
  var sub=document.documentElement.classList.contains('subbed');
  if(sub||!window.hmyBar){setTimeout(ad,FORM);return;}
